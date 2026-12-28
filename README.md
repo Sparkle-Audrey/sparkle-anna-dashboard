@@ -1,6 +1,6 @@
 # Lakeshore Ops — Anna
 
-Private Progressive Web App for Anna's daily operations, with Sofia draft-only replies.
+Progressive Web App for Anna's daily operations, with Sofia draft-only replies. Anyone with the published link can open the dashboard. Live snapshot writes stay protected by `ANNA_DASHBOARD_SYNC_TOKEN`.
 
 ## Guardrails
 

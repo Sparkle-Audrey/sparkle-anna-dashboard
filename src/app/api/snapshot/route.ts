@@ -1,15 +1,10 @@
-import { requireIdentity } from "../../../../cursor/identity";
 import { containsDollarSign, sanitizeValue } from "@/lib/sanitize";
 import { getSnapshot, saveSnapshot } from "@/lib/store";
 import { authorizeSync } from "@/lib/sync-auth";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(request: Request) {
-  if (!(await authorizeSync(request))) {
-    const identity = await requireIdentity(request);
-    if (identity instanceof Response) return identity;
-  }
+export async function GET() {
   const snapshot = sanitizeValue(await getSnapshot());
   return Response.json(snapshot, { headers: { "cache-control": "private, no-store" } });
 }
