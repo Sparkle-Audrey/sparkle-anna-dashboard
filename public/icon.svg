@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Lakeshore Sparkle">
+  <rect width="128" height="128" rx="28" fill="#EC4899"/>
+  <path d="M52 28h24v12h10v12H42V40h10V28z" fill="#fff"/>
+  <rect x="40" y="52" width="48" height="48" rx="10" fill="#fff"/>
+  <rect x="48" y="72" width="32" height="20" rx="6" fill="#FFD6EC"/>
+  <path d="M64 18l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff"/>
+</svg>
