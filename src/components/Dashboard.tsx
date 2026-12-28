@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { RegisterSW } from "./RegisterSW";
 import { formatWhen, freshnessFor, waitingLabel } from "@/lib/freshness";
 import { formatGoalValue } from "@/lib/goals";
@@ -40,6 +40,11 @@ export function Dashboard() {
   const [filter, setFilter] = useState<LeadSourceFilter>("All");
   const [snapshot, setSnapshot] = useState<DashboardSnapshot | null>(null);
   const [error, setError] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [locked, setLocked] = useState(true);
+  const [passcode, setPasscode] = useState("");
+  const [loginError, setLoginError] = useState("");
+  const [loginBusy, setLoginBusy] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
   const checklistQueue = useRef(Promise.resolve());
   const text = t(lang);
@@ -48,11 +53,57 @@ export function Dashboard() {
     setError(false);
     try {
       const response = await fetch("/api/snapshot", { cache: "no-store" });
+      if (response.status === 401) {
+        setSnapshot(null);
+        setLocked(true);
+        return;
+      }
       if (!response.ok) throw new Error("load failed");
       setSnapshot(await response.json());
+      setLocked(false);
     } catch {
       setError(true);
+    } finally {
+      setReady(true);
     }
+  }
+
+  async function login(event: FormEvent) {
+    event.preventDefault();
+    setLoginBusy(true);
+    setLoginError("");
+    try {
+      const response = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ passcode }),
+      });
+      if (response.status === 429) {
+        setLoginError(text.passcodeLimited);
+        return;
+      }
+      if (response.status === 503) {
+        setLoginError(text.passcodeUnset);
+        return;
+      }
+      if (!response.ok) {
+        setLoginError(text.passcodeError);
+        return;
+      }
+      setPasscode("");
+      setLocked(false);
+      await load();
+    } catch {
+      setLoginError(text.passcodeError);
+    } finally {
+      setLoginBusy(false);
+    }
+  }
+
+  async function logout() {
+    await fetch("/api/auth/logout", { method: "POST" });
+    setSnapshot(null);
+    setLocked(true);
   }
 
   useEffect(() => {
@@ -110,6 +161,53 @@ export function Dashboard() {
     });
   }
 
+  if (!ready) {
+    return (
+      <main className="app">
+        <section className="card"><p>{text.loading}</p></section>
+      </main>
+    );
+  }
+
+  if (locked) {
+    return (
+      <main className="login-app">
+        <section className="card login-card">
+          <div className="header-row">
+            <div className="brand">
+              <img src="/icon.svg" alt="" />
+              <div>
+                <h1>{text.appName}</h1>
+                <p>{text.appSub}</p>
+              </div>
+            </div>
+            <div className="lang" role="group" aria-label={text.language}>
+              <button type="button" className={lang === "en" ? "active" : ""} onClick={() => setLang("en")}>EN</button>
+              <button type="button" className={lang === "es" ? "active" : ""} onClick={() => setLang("es")}>ES</button>
+            </div>
+          </div>
+          <h2>{text.passcodeTitle}</h2>
+          <p className="muted">{text.passcodeHelp}</p>
+          <form onSubmit={login}>
+            <label className="passcode-label" htmlFor="dashboard-passcode">{text.passcodeLabel}</label>
+            <input
+              id="dashboard-passcode"
+              className="passcode-input"
+              type="password"
+              autoComplete="current-password"
+              value={passcode}
+              onChange={(event) => setPasscode(event.target.value)}
+            />
+            {loginError ? <p className="login-error">{loginError}</p> : null}
+            <button className="retry-btn login-btn" type="submit" disabled={loginBusy || !passcode}>
+              {text.passcodeSubmit}
+            </button>
+          </form>
+        </section>
+      </main>
+    );
+  }
+
   if (error) {
     return (
       <main className="app">
@@ -141,9 +239,12 @@ export function Dashboard() {
               <p>{text.appSub}</p>
             </div>
           </div>
-          <div className="lang" role="group" aria-label={text.language}>
-            <button className={lang === "en" ? "active" : ""} onClick={() => setLang("en")}>EN</button>
-            <button className={lang === "es" ? "active" : ""} onClick={() => setLang("es")}>ES</button>
+          <div className="header-actions">
+            <div className="lang" role="group" aria-label={text.language}>
+              <button className={lang === "en" ? "active" : ""} onClick={() => setLang("en")}>EN</button>
+              <button className={lang === "es" ? "active" : ""} onClick={() => setLang("es")}>ES</button>
+            </div>
+            <button className="logout-btn" type="button" onClick={logout}>{text.logout}</button>
           </div>
         </div>
         <div className="updated">

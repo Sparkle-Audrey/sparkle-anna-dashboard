@@ -1,4 +1,4 @@
-const CACHE = "sparkle-ops-v1";
+const CACHE = "sparkle-ops-v2";
 const SHELL = ["/", "/manifest.json", "/icon-192.png", "/apple-touch-icon.png"];
 
 self.addEventListener("install", (event) => {

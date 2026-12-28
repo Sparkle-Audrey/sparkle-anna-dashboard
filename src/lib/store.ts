@@ -99,20 +99,17 @@ export async function resetChecklist(): Promise<DashboardSnapshot> {
   return getSnapshot();
 }
 
-export async function getLocalSyncToken(): Promise<string | null> {
-  const rows = await sql<{ value: string }>("select value from app_secrets where name = $1", [
-    "ANNA_DASHBOARD_SYNC_TOKEN",
-  ]);
+export { sql };
+
+export async function getSecret(name: string): Promise<string | null> {
+  const rows = await sql<{ value: string }>("select value from app_secrets where name = $1", [name]);
   return rows[0]?.value ?? null;
 }
 
-export async function ensureLocalSyncToken(): Promise<string> {
-  const existing = await getLocalSyncToken();
+export async function ensureLocalSecret(name: string, create: () => string): Promise<string> {
+  const existing = await getSecret(name);
   if (existing) return existing;
-  const token = `local-${crypto.randomUUID()}`;
-  await sql("insert into app_secrets (name, value) values ($1, $2) on conflict (name) do nothing", [
-    "ANNA_DASHBOARD_SYNC_TOKEN",
-    token,
-  ]);
-  return (await getLocalSyncToken()) ?? token;
+  const value = create();
+  await sql("insert into app_secrets (name, value) values ($1, $2) on conflict (name) do nothing", [name, value]);
+  return (await getSecret(name)) ?? value;
 }

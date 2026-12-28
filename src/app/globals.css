@@ -67,6 +67,36 @@ button { cursor: pointer; }
   color: var(--ink);
 }
 .lang button.active { background: var(--pink); color: white; font-weight: 700; }
+.header-actions { display: flex; align-items: center; gap: 8px; }
+.logout-btn {
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 999px;
+  min-height: 36px;
+  padding: 0 12px;
+  color: var(--ink);
+  font-weight: 700;
+}
+.login-app {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background: #fff7fb;
+}
+.login-card { width: min(100%, 420px); margin: 0; }
+.login-card h2 { margin-top: 18px; }
+.passcode-label { display: block; margin: 14px 0 6px; font-weight: 700; }
+.passcode-input {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 12px;
+}
+.login-btn { width: 100%; margin-top: 12px; }
+.login-btn:disabled { opacity: 0.55; }
+.login-error { color: var(--danger); font-weight: 700; }
 .updated {
   margin-top: 8px;
   color: var(--muted);
