@@ -3,7 +3,6 @@ import {
   clearLoginFailures,
   createSession,
   loginBlocked,
-  passcodeConfigured,
   recordLoginFailure,
   sameOriginWrite,
   sessionCookie,
@@ -14,9 +13,6 @@ export const dynamic = "force-dynamic";
 export async function POST(request: Request) {
   if (!sameOriginWrite(request)) {
     return Response.json({ error: "unauthorized" }, { status: 401 });
-  }
-  if (!(await passcodeConfigured())) {
-    return Response.json({ error: "passcode_unset" }, { status: 503 });
   }
   if (await loginBlocked(request)) {
     return Response.json({ error: "rate_limited" }, { status: 429 });

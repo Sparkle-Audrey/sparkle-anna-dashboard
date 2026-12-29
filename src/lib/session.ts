@@ -1,4 +1,5 @@
 import { createHmac, randomBytes } from "node:crypto";
+import { passcodeMatches } from "./passcode";
 import { safeEqual, isPublished } from "./safe-equal";
 import { sql } from "./db";
 import { ensureLocalSecret } from "./store";
@@ -23,13 +24,6 @@ export function clientKey(request: Request): string {
 
 async function signingKey(): Promise<string> {
   return ensureLocalSecret("SESSION_SIGNING_KEY", () => randomBytes(32).toString("hex"));
-}
-
-async function expectedPasscode(): Promise<string | null> {
-  const envPasscode = process.env.ANNA_DASHBOARD_PASSCODE?.trim() ?? "";
-  if (envPasscode) return envPasscode;
-  if (isPublished()) return null;
-  return ensureLocalSecret("ANNA_DASHBOARD_PASSCODE", () => `local-${randomBytes(9).toString("base64url")}`);
 }
 
 function sign(sessionId: string, expiresAt: number, key: string): string {
@@ -57,15 +51,8 @@ export function sessionCookie(request: Request, value: string, maxAge: number): 
   return parts.join("; ");
 }
 
-export async function passcodeConfigured(): Promise<boolean> {
-  return (await expectedPasscode()) !== null;
-}
-
 export async function checkPasscode(candidate: string): Promise<boolean> {
-  const expected = await expectedPasscode();
-  const probe = expected ?? "passcode-unset";
-  const matched = safeEqual(candidate, probe);
-  return Boolean(expected) && matched;
+  return passcodeMatches(candidate);
 }
 
 export async function loginBlocked(request: Request): Promise<boolean> {
