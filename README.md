@@ -1,6 +1,6 @@
 # Lakeshore Ops — Anna
 
-Progressive Web App for Anna's daily operations, with Sofia draft-only replies. Anyone with the published link can open the passcode screen. After Anna enters `ANNA_DASHBOARD_PASSCODE`, the dashboard stays signed in on that device for 30 days. Live snapshot writes stay protected by `ANNA_DASHBOARD_SYNC_TOKEN`.
+Progressive Web App for Anna's daily operations, with Sofia draft-only replies. Anyone with the published link can open the passcode screen. After Anna enters the dashboard passcode, the dashboard stays signed in on that device for 30 days. The app stores only a salted hash of that passcode. Live snapshot writes stay protected by `ANNA_DASHBOARD_SYNC_TOKEN`.
 
 ## Guardrails
 
