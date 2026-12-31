@@ -516,16 +516,15 @@ function JobCard({ job, lang }: { job: ScheduleJob; lang: Lang }) {
   const confirmation =
     job.confirmation === "confirmed" ? text.confirmed : job.confirmation === "pending" ? text.pending : text.unconfirmed;
   return (
-    <article className={`job ${job.unassigned ? "unassigned" : ""}`}>
+    <article className="job">
       <div className="job-top">
         <strong>{job.timeWindow}</strong>
-        {job.unassigned ? <span className="badge failed">{text.unassigned}</span> : <span className="badge fresh">{confirmation}</span>}
+        <span className="badge fresh">{confirmation}</span>
       </div>
       <div>{job.clientName}</div>
       <div className="muted">
-        {lang === "es" ? job.serviceTypeEs : job.serviceType} · {job.kind === "commercial" ? text.commercial : text.residential}
+        {lang === "es" ? job.serviceTypeEs : job.serviceType} · {text.residential}
       </div>
-      <div>{text.specialist}: {job.specialist ?? text.unassigned}</div>
     </article>
   );
 }

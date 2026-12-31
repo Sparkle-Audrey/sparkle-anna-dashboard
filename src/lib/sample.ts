@@ -45,13 +45,6 @@ export function buildSampleSnapshot(): DashboardSnapshot {
         status: "ok",
       },
       {
-        id: "providers",
-        label: "Providers",
-        labelEs: "Proveedores",
-        updatedAt: isoMinutesAgo(18),
-        status: "ok",
-      },
-      {
         id: "recurring",
         label: "Recurring tracker",
         labelEs: "Registro recurrente",
@@ -64,10 +57,10 @@ export function buildSampleSnapshot(): DashboardSnapshot {
       {
         id: "p1",
         rank: 1,
-        title: "Cover the unassigned 9:00 AM clean",
-        titleEs: "Cubrir la limpieza de las 9:00 AM sin asignar",
-        detail: "Sample Client Rivera in Marion still has no Sparkle Specialist. Confirm coverage before the window opens.",
-        detailEs: "El cliente de muestra Rivera en Marion aún no tiene especialista. Confirma cobertura antes de que abra la ventana.",
+        title: "Confirm the 9:00 AM residential clean",
+        titleEs: "Confirma la limpieza residencial de las 9:00 AM",
+        detail: "Sample Client Rivera in Marion still needs a confirmation before the window opens.",
+        detailEs: "El cliente de muestra Rivera en Marion aún necesita confirmación antes de que abra la ventana.",
       },
       {
         id: "p2",
@@ -90,8 +83,8 @@ export function buildSampleSnapshot(): DashboardSnapshot {
         rank: 4,
         title: "Finish next-day confirmations",
         titleEs: "Termina las confirmaciones del día siguiente",
-        detail: "Two sample jobs tomorrow are still pending confirmation. Friday coverage includes the weekend.",
-        detailEs: "Dos trabajos de muestra de mañana siguen pendientes. El viernes cubre el fin de semana.",
+        detail: "Two sample residential jobs tomorrow are still pending confirmation.",
+        detailEs: "Dos trabajos residenciales de muestra de mañana siguen pendientes de confirmación.",
       },
       {
         id: "p5",
@@ -124,8 +117,8 @@ export function buildSampleSnapshot(): DashboardSnapshot {
         kind: "reschedule",
         recipient: "Sample Client Ellis",
         channel: "Email",
-        body: "Hi Ellis, we received your request to move tomorrow's cleaning. Please reply with two alternate windows that work for you, and we will confirm the new time once a Sparkle Specialist is assigned.",
-        backTranslationEs: "Hola Ellis, recibimos tu solicitud para mover la limpieza de mañana. Responde con dos horarios alternativos y confirmaremos la nueva hora cuando haya un especialista asignado.",
+        body: "Hi Ellis, we received your request to move tomorrow's cleaning. Please reply with two alternate windows that work for you, and we will confirm the new time.",
+        backTranslationEs: "Hola Ellis, recibimos tu solicitud para mover la limpieza de mañana. Responde con dos horarios alternativos y confirmaremos la nueva hora.",
       },
     ],
     goals: [
@@ -319,18 +312,6 @@ export function buildSampleSnapshot(): DashboardSnapshot {
         unassigned: false,
         kind: "residential",
       },
-      {
-        id: "job-today-3",
-        day: "today",
-        timeWindow: "2:00–4:00 PM",
-        clientName: "Sample Office North",
-        serviceType: "Commercial clean",
-        serviceTypeEs: "Limpieza comercial",
-        specialist: "Sample Specialist Noor",
-        confirmation: "confirmed",
-        unassigned: false,
-        kind: "commercial",
-      },
     ],
     scheduleTomorrow: [
       {
@@ -389,23 +370,13 @@ export function buildSampleSnapshot(): DashboardSnapshot {
         nextStep: "Return the call.",
         nextStepEs: "Devuelve la llamada.",
       },
-      {
-        id: "fu-4",
-        kind: "provider",
-        title: "Sample Specialist Lane missing paperwork",
-        titleEs: "A la especialista de muestra Lane le falta papelería",
-        detail: "Onboarding packet is incomplete. No jobs until it is confirmed.",
-        detailEs: "El paquete de ingreso está incompleto. No hay trabajos hasta confirmarlo.",
-        nextStep: "Request the missing paperwork.",
-        nextStepEs: "Pide la papelería faltante.",
-      },
     ],
     checklist: [
       {
         id: `${day}-m1`,
         group: "morning",
-        label: "Review overnight issues and uncovered jobs",
-        labelEs: "Revisa problemas de la noche y trabajos sin cobertura",
+        label: "Review overnight residential issues",
+        labelEs: "Revisa problemas residenciales de la noche",
         done: false,
       },
       {
@@ -432,8 +403,8 @@ export function buildSampleSnapshot(): DashboardSnapshot {
       {
         id: `${day}-d2`,
         group: "midday",
-        label: "Check missing photos and clock-outs",
-        labelEs: "Revisa fotos y salidas de reloj faltantes",
+        label: "Check missing residential job photos",
+        labelEs: "Revisa fotos faltantes de trabajos residenciales",
         done: false,
       },
       {
@@ -453,8 +424,8 @@ export function buildSampleSnapshot(): DashboardSnapshot {
       {
         id: `${day}-e2`,
         group: "endOfDay",
-        label: "Verify tomorrow staffing and unassigned jobs",
-        labelEs: "Verifica el personal de mañana y trabajos sin asignar",
+        label: "Confirm tomorrow's residential bookings",
+        labelEs: "Confirma las reservas residenciales de mañana",
         done: false,
       },
       {

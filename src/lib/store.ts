@@ -1,3 +1,4 @@
+import { residentialSnapshot } from "./anna-scope";
 import { chicagoDayKey } from "./freshness";
 import { normalizeGoals } from "./goals";
 import { dedupeLeads } from "./leads";
@@ -58,7 +59,7 @@ export async function getSnapshot(): Promise<DashboardSnapshot> {
     leads: dedupeLeads(normalized.leads),
     goals: normalizeGoals(normalized.goals, normalized.sources),
   };
-  return sanitizeValue(await applyChecklist(withGoals)) as DashboardSnapshot;
+  return sanitizeValue(residentialSnapshot(await applyChecklist(withGoals))) as DashboardSnapshot;
 }
 
 export async function saveSnapshot(input: unknown): Promise<DashboardSnapshot> {
@@ -71,7 +72,7 @@ export async function saveSnapshot(input: unknown): Promise<DashboardSnapshot> {
     },
     current,
   );
-  await writeStored(next);
+  await writeStored(residentialSnapshot(next));
   return getSnapshot();
 }
 
